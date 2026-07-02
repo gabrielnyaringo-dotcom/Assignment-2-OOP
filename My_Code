@@ -1,0 +1,108 @@
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+public class RadioButtonDemo extends JFrame implements ActionListener {
+    
+    // UI Components
+    private JRadioButton birdButton, catButton, dogButton, rabbitButton, pigButton;
+    private ButtonGroup petGroup;
+    private JLabel imageLabel;
+    
+    // Image Icons (Ensure these images are in your project folder)
+    private ImageIcon birdIcon, catIcon, dogIcon, rabbitIcon, pigIcon;
+
+    public RadioButtonDemo() {
+        // Set up the frame
+        setTitle("RadioButtonDemo");
+        setSize(500, 300);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLayout(new BorderLayout(10, 10));
+        setLocationRelativeTo(null);
+
+        // Load images safely (Use your own image paths here)
+        birdIcon = new ImageIcon("bird.png");
+        catIcon = new ImageIcon("cat.png");
+        dogIcon = new ImageIcon("dog.png");
+        rabbitIcon = new ImageIcon("rabbit.png");
+        pigIcon = new ImageIcon("pig.png");
+
+        // Create Radio Buttons
+        birdButton = new JRadioButton("Bird");
+        catButton = new JRadioButton("Cat");
+        dogButton = new JRadioButton("Dog");
+        rabbitButton = new JRadioButton("Rabbit");
+        pigButton = new JRadioButton("Pig");
+
+        // Group the radio buttons so only one can be selected at a time
+        petGroup = new ButtonGroup();
+        petGroup.add(birdButton);
+        petGroup.add(catButton);
+        petGroup.add(dogButton);
+        petGroup.add(rabbitButton);
+        petGroup.add(pigButton);
+
+        // Add ActionListeners to handle clicks
+        birdButton.addActionListener(this);
+        catButton.addActionListener(this);
+        dogButton.addActionListener(this);
+        rabbitButton.addActionListener(this);
+        pigButton.addActionListener(this);
+
+        // Put radio buttons in a vertical grid panel
+        JPanel radioPanel = new JPanel(new GridLayout(5, 1, 5, 5));
+        radioPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+        radioPanel.add(birdButton);
+        radioPanel.add(catButton);
+        radioPanel.add(dogButton);
+        radioPanel.add(rabbitButton);
+        radioPanel.add(pigButton);
+
+        // Create the label that will display the pet image
+        imageLabel = new JLabel();
+        imageLabel.setHorizontalAlignment(JLabel.CENTER);
+        
+        // Set Pig as default selection to match your screenshot
+        pigButton.setSelected(true);
+        imageLabel.setIcon(pigIcon);
+
+        // Add panels to the main frame
+        add(radioPanel, BorderLayout.WEST);
+        add(imageLabel, BorderLayout.CENTER);
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        String petSelected = "";
+        
+        // Check which button was clicked, update image, and prepare message
+        if (e.getSource() == birdButton) {
+            imageLabel.setIcon(birdIcon);
+            petSelected = "Bird";
+        } else if (e.getSource() == catButton) {
+            imageLabel.setIcon(catIcon);
+            petSelected = "Cat";
+        } else if (e.getSource() == dogButton) {
+            imageLabel.setIcon(dogIcon);
+            petSelected = "Dog";
+        } else if (e.getSource() == rabbitButton) {
+            imageLabel.setIcon(rabbitIcon);
+            petSelected = "Rabbit";
+        } else if (e.getSource() == pigButton) {
+            imageLabel.setIcon(pigIcon);
+            petSelected = "Pig";
+        }
+
+        // Display selection using a message box as required
+        JOptionPane.showMessageDialog(this, "You selected: " + petSelected, 
+                "Pet Selection", JOptionPane.INFORMATION_MESSAGE);
+    }
+
+    public static void main(String[] args) {
+        // Run the GUI codes on the Event-Dispatching Thread for thread safety
+        SwingUtilities.invokeLater(() -> {
+            new RadioButtonDemo().setVisible(true);
+        });
+    }
+}
